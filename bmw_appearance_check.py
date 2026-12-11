@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 from zipfile import ZipFile, BadZipFile
 
 FIELDS = {
-    'textConfig': {'bmwDisplayName': 'BMW i3', 'bmwDisplayModel': 'eDrive35L'},
+    'textConfig': {'bmwDisplayName': 'BMW', 'bmwDisplayModel': 'eDrive35L'},
     'imageConfig': {'bmwCustomImage': ''},
     'onOffConfig': {'bmwUseCustomImage': 1},
     'seekBarSaveConfig': {'bmwCarScale': 100, 'bmwCarOffsetX': 0, 'bmwCarOffsetY': 0},

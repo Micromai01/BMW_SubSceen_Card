@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <WidgetConfig>
-  <Text name="bmwDisplayName" displayTitle="汽车名称" editable="true" minLength="1" maxLength="24" group="1" hint="例如：BMW i4、我的宝马">
-    <item>BMW i3</item>
+  <Text name="bmwDisplayName" displayTitle="汽车名称" editable="true" minLength="1" maxLength="24" group="1" hint="例如：我的宝马、BMW 5 系">
+    <item>BMW</item>
   </Text>
   <Text name="bmwDisplayModel" displayTitle="型号／配置" editable="true" minLength="0" maxLength="32" group="1" hint="例如：eDrive35L、xDrive40，可留空">
     <item>eDrive35L</item>

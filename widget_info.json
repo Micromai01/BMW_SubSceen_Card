@@ -6,7 +6,7 @@
     "renameable": false
   },
   "card_setup": {
-    "name": "BMW i3 车控",
+    "name": "BMW 车控",
     "package": "hk.uwu.reareye",
     "priority": 500,
     "sticky": true,

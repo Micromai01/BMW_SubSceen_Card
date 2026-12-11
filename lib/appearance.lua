@@ -60,7 +60,7 @@ local function normalized(data)
     local enabled=toggles.bmwUseCustomImage
     -- Current OneConfig stores this as a JSON Boolean, older versions may use 0/1.
     enabled=(enabled==nil or enabled==json.null or enabled==true or enabled==1) and 1 or 0
-    return {ok=1,name=text(words.bmwDisplayName,'BMW i3',128),model=text(words.bmwDisplayModel,'eDrive35L',160),
+    return {ok=1,name=text(words.bmwDisplayName,'BMW',128),model=text(words.bmwDisplayModel,'eDrive35L',160),
         image=image,use_image=enabled,scale=number(sliders.bmwCarScale,100,60,150),
         offset_x=number(sliders.bmwCarOffsetX,0,-100,100),offset_y=number(sliders.bmwCarOffsetY,0,-100,100),
         name_size=number(sizes.bmwNameSize,20,12,24),model_size=number(sizes.bmwModelSize,7,6,10)}

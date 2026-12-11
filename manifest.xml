@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <Widget frameRate="30" scaleByDensity="false" screenWidth="1080" version="2" useVariableUpdater="DateTime.Second">
-  <Var name="bmwDisplayName" type="string" expression="ifelse(isnull(@bmwDisplayName),'BMW i3',@bmwDisplayName)" const="true" />
+  <Var name="bmwDisplayName" type="string" expression="ifelse(isnull(@bmwDisplayName),'BMW',@bmwDisplayName)" const="true" />
   <Var name="bmwDisplayModel" type="string" expression="ifelse(isnull(@bmwDisplayModel),'eDrive35L',@bmwDisplayModel)" const="true" />
   <Var name="bmwCustomImage" type="string" expression="ifelse(isnull(@bmwCustomImage),'',@bmwCustomImage)" const="true" />
   <Var name="bmwUseCustomImage" type="number" expression="ifelse(isnull(#bmwUseCustomImage),1,#bmwUseCustomImage)" const="true" />

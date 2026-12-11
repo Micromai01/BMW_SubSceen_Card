@@ -384,7 +384,7 @@ local function control(params,_,ctx)
     if not ok then return '提交过程未完成，结果未知；未自动重发' end
     return message
 end
-return {id='bmw_i3_cloud', name='BMW i3 云端背屏 v2.4 · 卡片调用适配',
+return {id='bmw_i3_cloud', name='BMW 云端背屏 v2.4 · 卡片调用适配',
     internal={root=root,install=install,sync=sync,write=write,decode=decode,normalized_nonce=normalized_nonce},
     description='v2.4：兼容背屏时间参数格式。匹配卡片显示云端标记。link只读检查最近提交，不控车。',
     providers={setup=setup,status=status,control=control,check=check,details=details,link=link}}
