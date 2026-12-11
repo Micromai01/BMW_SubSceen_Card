@@ -1,5 +1,5 @@
 {
-  "release": "1.3",
+  "release": "1.4",
   "date_utc": "2026-11-02",
   "offline_tests_passed": 35,
   "test_suites": {
@@ -24,9 +24,9 @@
   "runtime_hashes": {
     "source/hidden_host.py": "758eb6ee4590947a255440016642cdb16f9aca39ce2f1f68eff96a754f9165d1",
     "source/hidden_probe.py": "eec45575b7372e1cd4df75b1d18ce70826f083e4d501cf7bbb2577cbfd1be7cc",
-    "source/main.lua": "cc893e218135c44bfe122d47ba876050b890136b7dca7509b4bb75e8895f52c2",
+    "source/main.lua": "307c89670ab755f8ad850f9e32f2d72a3c8e98decfaab5c00ba024243dbd59e7",
     "source/scheduler.py": "e165737b7842fc69c2fdb895eafb72cc6e33d97ca4edecc7ce6d8da1151ecdb8",
-    "source/worker.py": "cf7d928598faf16a80a3e2e922c40cb096f4c9749ffa4f5f3fd7375709d5d07c",
+    "source/worker.py": "aa5122668426e89bfc3d0aa58e9d1f768fbc096cfccd5bbc40f495d0521e08ae",
     "source/appearance.lua": "3c3ccc389cf5ec91bcaeec3e0263d0715c030c4bbb3871c2474e2cab626a3b54"
   },
   "baseline_offline_tests_passed": 103,
@@ -40,7 +40,7 @@
   },
   "runtime_diff_only_version_labels": false,
   "readme_rewritten_for_current_usage": true,
-  "configuration_revision": "1.3",
+  "configuration_revision": "1.4",
   "runtime_identical_to_previous_v1_1": false,
   "reported_configuration_saved_but_not_reflected": true,
   "configuration_fix_on_phone_verified": false,
@@ -110,6 +110,25 @@
     "phone_verified_range_km": 244,
     "rate_limit_reset_on_phone": true,
     "token_429_attribution_confirmed": false,
+    "published_to_github": true
+  },
+  "v1_4_mybmw_6_11_1_hotfix": {
+    "date_utc": "2026-12-11",
+    "version_bump": "1.3 -> 1.4",
+    "cause": "My BMW upgraded to 6.11.1 (56327), old whitelist 6.11.0/56317 failed preflight",
+    "storage_layout_unchanged": true,
+    "token_keys_unchanged": true,
+    "app_uid": 10335,
+    "sync_result": "SYNC_COMPLETE",
+    "cloud_state_get_http_status": 200,
+    "telemetry_soc": 87,
+    "telemetry_range_km": 321,
+    "rate_limit_strikes": 0,
+    "system_build": "OS4.0.10.0.XBLCNXM / Android 17",
+    "reareye_version": "2.0.0-1d20bc2-r271-release",
+    "hidden_host_binding": "BOUND_CONFIRMED",
+    "scheduler_autostart_after_reboot": true,
+    "long_term_token_renewal_verified": false,
     "published_to_github": true
   }
 }

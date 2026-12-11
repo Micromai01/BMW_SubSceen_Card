@@ -19,8 +19,8 @@ trap on_exit EXIT
 trap 'finish SYNC_TIMEOUT; exit 1' HUP INT TERM
 finish READING
 if ! /system/bin/dumpsys package "$PKG" > "$BASE/package_info.txt" 2>/dev/null; then finish PACKAGE_INFO_UNAVAILABLE; exit 0; fi
-if ! grep -Eq 'versionName=6[.]11[.]0([[:space:]]|$)' "$BASE/package_info.txt"; then finish VERSION_UNSUPPORTED; exit 0; fi
-if ! grep -Eq 'versionCode=56317([[:space:]]|$)' "$BASE/package_info.txt"; then finish VERSION_UNSUPPORTED; exit 0; fi
+if ! grep -Eq 'versionName=6[.]11[.]1([[:space:]]|$)' "$BASE/package_info.txt"; then finish VERSION_UNSUPPORTED; exit 0; fi
+if ! grep -Eq 'versionCode=56327([[:space:]]|$)' "$BASE/package_info.txt"; then finish VERSION_UNSUPPORTED; exit 0; fi
 if ! ( : < "$DATA/shared_prefs/FlutterSecureStorage.xml" ) 2>/dev/null; then
     DATA=/data/data/$PKG
 fi
