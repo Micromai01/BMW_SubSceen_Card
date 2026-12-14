@@ -1,5 +1,5 @@
 {
-  "release": "1.4",
+  "release": "1.5",
   "date_utc": "2026-11-02",
   "offline_tests_passed": 35,
   "test_suites": {
@@ -24,9 +24,9 @@
   "runtime_hashes": {
     "source/hidden_host.py": "758eb6ee4590947a255440016642cdb16f9aca39ce2f1f68eff96a754f9165d1",
     "source/hidden_probe.py": "eec45575b7372e1cd4df75b1d18ce70826f083e4d501cf7bbb2577cbfd1be7cc",
-    "source/main.lua": "307c89670ab755f8ad850f9e32f2d72a3c8e98decfaab5c00ba024243dbd59e7",
+    "source/main.lua": "ef3ff782395261971a83046e42843fe81818d31d7204862ed29cfb25a560dbfd",
     "source/scheduler.py": "e165737b7842fc69c2fdb895eafb72cc6e33d97ca4edecc7ce6d8da1151ecdb8",
-    "source/worker.py": "cc59db456091becbe40a08e0f5739bbe5bb23e57f1ab7993f04b0577146a0e98",
+    "source/worker.py": "9d870814ab9468b74d92570e685cad84dfd9e16ff333697a98c9402ad9ea4053",
     "source/appearance.lua": "3c3ccc389cf5ec91bcaeec3e0263d0715c030c4bbb3871c2474e2cab626a3b54"
   },
   "baseline_offline_tests_passed": 103,
@@ -40,7 +40,7 @@
   },
   "runtime_diff_only_version_labels": false,
   "readme_rewritten_for_current_usage": true,
-  "configuration_revision": "1.4",
+  "configuration_revision": "1.5",
   "runtime_identical_to_previous_v1_1": false,
   "reported_configuration_saved_but_not_reflected": true,
   "configuration_fix_on_phone_verified": false,
@@ -134,5 +134,15 @@
     "lock_direct_cloud": true,
     "unlock_fingerprint_confirm": true,
     "refresh_auto_setup": true
+  },
+  "v1_5_release": {
+    "date_utc": "2026-12-14",
+    "changes": [
+      "lock via cloud door-lock",
+      "unlock via system biometric confirm then door-unlock",
+      "refresh action auto-wakes My BMW, syncs auth, creates binding, starts scheduler and hidden host"
+    ],
+    "single_download_asset": "BMW_REAREye_Cloud_v1.5.zip",
+    "default_display_name_kept": "BMW i3"
   }
 }
