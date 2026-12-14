@@ -4,8 +4,8 @@ local BASE = '/data/adb/bmw-reareye-native-v2'
 local CAPABILITY = '749e3a09a331bb0c986a32ec059424d6dd97d79799d86811'
 local REVISION = 'fcde2de41e8262512c7c7caf9134d725caf965ad7f28bf18f9044e4e190fd742'
 local DEX_PATH = '/data/local/tmp/bmw-reareye-reader-749e3a09a331bb0c/reader.dex'
-local LABELS = {climate='空调', lights='闪灯', horn='鸣笛'}
-local SERVICES = {climate='climate-now?action=START',lights='light-flash',horn='horn-blow'}
+local LABELS = {climate='空调', lights='闪灯', horn='鸣笛', lock='锁车', unlock='解锁'}
+local SERVICES = {climate='climate-now?action=START',lights='light-flash',horn='horn-blow',lock='door-lock',unlock='door-unlock'}
 local function quote(s) return "'"..tostring(s):gsub("'","'\\''").."'" end
 local function execute(ctx, command, stdin)
     local ok, r=pcall(function() return ctx.root:exec(command,{stdin=stdin or '',timeoutMillis=1800}) end)
@@ -384,7 +384,7 @@ local function control(params,_,ctx)
     if not ok then return '提交过程未完成，结果未知；未自动重发' end
     return message
 end
-return {id='bmw_i3_cloud', name='BMW 云端背屏 v2.4 · 卡片调用适配',
+return {id='bmw_i3_cloud', name='BMW i3 云端背屏 v2.4 · 卡片调用适配',
     internal={root=root,install=install,sync=sync,write=write,decode=decode,normalized_nonce=normalized_nonce},
     description='v2.4：兼容背屏时间参数格式。匹配卡片显示云端标记。link只读检查最近提交，不控车。',
     providers={setup=setup,status=status,control=control,check=check,details=details,link=link}}

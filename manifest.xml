@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <Widget frameRate="30" scaleByDensity="false" screenWidth="1080" version="2" useVariableUpdater="DateTime.Second">
-  <Var name="bmwDisplayName" type="string" expression="ifelse(isnull(@bmwDisplayName),'BMW',@bmwDisplayName)" const="true" />
+  <Var name="bmwDisplayName" type="string" expression="ifelse(isnull(@bmwDisplayName),'BMW i3',@bmwDisplayName)" const="true" />
   <Var name="bmwDisplayModel" type="string" expression="ifelse(isnull(@bmwDisplayModel),'eDrive35L',@bmwDisplayModel)" const="true" />
   <Var name="bmwCustomImage" type="string" expression="ifelse(isnull(@bmwCustomImage),'',@bmwCustomImage)" const="true" />
   <Var name="bmwUseCustomImage" type="number" expression="ifelse(isnull(#bmwUseCustomImage),1,#bmwUseCustomImage)" const="true" />
@@ -61,28 +61,19 @@
     </Pressed>
     <Triggers>
       <Trigger action="up">
-        <VariableCommand name="hint" expression="'· 锁车，查看前屏'" type="string" />
+        <VariableCommand name="hint" type="string" expression="'正在提交锁车…'" />
         <VariableCommand name="bmwHintUntil" type="number" expression="#time_sys+4000" />
-        <VariableCommand name="bmwFrontMakeResult" expression="0" type="number" />
-        <VariableCommand name="bmwFrontDisplayResult" expression="0" type="number" />
-        <VariableCommand name="bmwFrontBundleResult" expression="0" type="number" />
-        <MethodCommand class="android.app.ActivityOptions" targetType="var" method="makeBasic" returnType="object" errorVar="bmwFrontMakeResult" return="bmwFrontOptions" />
-        <MethodCommand class="android.app.ActivityOptions" targetType="var" target="bmwFrontOptions" method="setLaunchDisplayId" paramTypes="int" params="0" errorVar="bmwFrontDisplayResult" />
-        <MethodCommand class="android.app.ActivityOptions" targetType="var" target="bmwFrontOptions" method="toBundle" returnType="object" errorVar="bmwFrontBundleResult" return="bmwFrontBundle" />
-        <IfCommand ifCondition="(#bmwFrontMakeResult==1)*(#bmwFrontDisplayResult==1)*(#bmwFrontBundleResult==1)">
-          <Consequent>
-            <IntentCommand action="android.intent.action.VIEW" uri="de.bmw.connected.mobile20.cn://route/vehicle?remoteService=lock" package="de.bmw.connected.mobile20.cn" flags="335544320" class="com.mobileconnected.MainActivity" activityOption="bmwFrontBundle">
-              <Fallback>
-                <VariableCommand name="hint" expression="'· App 未能打开'" type="string" />
-                <VariableCommand name="bmwHintUntil" type="number" expression="#time_sys+4000" />
-              </Fallback>
-            </IntentCommand>
-          </Consequent>
-          <Alternate>
-            <VariableCommand name="hint" type="string" expression="'· 启动配置失败'" />
-            <VariableCommand name="bmwHintUntil" type="number" expression="#time_sys+4000" />
-          </Alternate>
-        </IfCommand>
+        <VariableCommand name="nonceCloudLock" type="number" expression="#time_sys" />
+        <BinderCommand name="CloudLock" command="refresh" />
+        <BinderCommand name="CloudStatus" command="refresh" delay="1000" />
+        <BinderCommand name="CloudStatus" command="refresh" delay="3500" />
+        <BinderCommand name="CloudStatus" command="refresh" delay="7000" />
+        <BinderCommand name="CloudStatus" command="refresh" delay="12000" />
+        <BinderCommand name="CloudStatus" command="refresh" delay="20000" />
+        <BinderCommand name="CloudStatus" command="refresh" delay="35000" />
+        <BinderCommand name="CloudStatus" command="refresh" delay="50000" />
+        <BinderCommand name="CloudStatus" command="refresh" delay="70000" />
+        <BinderCommand name="CloudStatus" command="refresh" delay="100000" />
       </Trigger>
     </Triggers>
   </Button>
@@ -97,29 +88,19 @@
     </Pressed>
     <Triggers>
       <Trigger action="up">
-        <VariableCommand name="page" expression="0" type="number" />
-        <VariableCommand name="hint" expression="'· 解锁，查看前屏'" type="string" />
+        <VariableCommand name="hint" type="string" expression="'正在请求主屏指纹验证…'" />
         <VariableCommand name="bmwHintUntil" type="number" expression="#time_sys+4000" />
-        <VariableCommand name="bmwFrontMakeResult" expression="0" type="number" />
-        <VariableCommand name="bmwFrontDisplayResult" expression="0" type="number" />
-        <VariableCommand name="bmwFrontBundleResult" expression="0" type="number" />
-        <MethodCommand class="android.app.ActivityOptions" targetType="var" method="makeBasic" returnType="object" errorVar="bmwFrontMakeResult" return="bmwFrontOptions" />
-        <MethodCommand class="android.app.ActivityOptions" targetType="var" target="bmwFrontOptions" method="setLaunchDisplayId" paramTypes="int" params="0" errorVar="bmwFrontDisplayResult" />
-        <MethodCommand class="android.app.ActivityOptions" targetType="var" target="bmwFrontOptions" method="toBundle" returnType="object" errorVar="bmwFrontBundleResult" return="bmwFrontBundle" />
-        <IfCommand ifCondition="(#bmwFrontMakeResult==1)*(#bmwFrontDisplayResult==1)*(#bmwFrontBundleResult==1)">
-          <Consequent>
-            <IntentCommand action="android.intent.action.VIEW" uri="de.bmw.connected.mobile20.cn://route/vehicle?remoteService=unlock" package="de.bmw.connected.mobile20.cn" flags="335544320" class="com.mobileconnected.MainActivity" activityOption="bmwFrontBundle">
-              <Fallback>
-                <VariableCommand name="hint" expression="'· App 未能打开'" type="string" />
-                <VariableCommand name="bmwHintUntil" type="number" expression="#time_sys+4000" />
-              </Fallback>
-            </IntentCommand>
-          </Consequent>
-          <Alternate>
-            <VariableCommand name="hint" type="string" expression="'· 启动配置失败'" />
-            <VariableCommand name="bmwHintUntil" type="number" expression="#time_sys+4000" />
-          </Alternate>
-        </IfCommand>
+        <VariableCommand name="nonceCloudUnlock" type="number" expression="#time_sys" />
+        <BinderCommand name="CloudUnlock" command="refresh" />
+        <BinderCommand name="CloudStatus" command="refresh" delay="1000" />
+        <BinderCommand name="CloudStatus" command="refresh" delay="3500" />
+        <BinderCommand name="CloudStatus" command="refresh" delay="7000" />
+        <BinderCommand name="CloudStatus" command="refresh" delay="12000" />
+        <BinderCommand name="CloudStatus" command="refresh" delay="20000" />
+        <BinderCommand name="CloudStatus" command="refresh" delay="35000" />
+        <BinderCommand name="CloudStatus" command="refresh" delay="50000" />
+        <BinderCommand name="CloudStatus" command="refresh" delay="70000" />
+        <BinderCommand name="CloudStatus" command="refresh" delay="100000" />
       </Trigger>
     </Triggers>
   </Button>
@@ -300,6 +281,8 @@
       <VariableCommand name="nonceCloudLights" type="number" expression="0" />
       <VariableCommand name="nonceCloudHorn" type="number" expression="0" />
       <VariableCommand name="nonceCloudRefresh" type="number" expression="0" />
+      <VariableCommand name="nonceCloudLock" type="number" expression="0" />
+      <VariableCommand name="nonceCloudUnlock" type="number" expression="0" />
       <BinderCommand name="CloudStatus" command="refresh" />
       <BinderCommand name="VehicleCache" command="refresh" />
       <BinderCommand name="VehicleUpdated" command="refresh" />
@@ -365,6 +348,22 @@
         <VariableCommand name="nonceCloudRefresh" type="number" expression="0" />
       </Trigger>
     </ContentProviderBinder>
+    <ContentProviderBinder name="CloudLock" uriExp="'content://hk.uwu.reareye.script/BMW_i3_Cloud_AllInOne/control?key=749e3a09a331bb0c986a32ec059424d6dd97d79799d86811&amp;action=lock&amp;nonce='+#nonceCloudLock" columns="data,error" queryAtStart="false" updateInterval="0">
+      <Variable name="replyCloudLock" type="string" column="data" />
+      <Variable name="errorCloudLock" type="string" column="error" />
+      <Trigger>
+        <VariableCommand name="hint" type="string" expression="ifelse(len(@errorCloudLock),'脚本未连接',@replyCloudLock)" />
+        <VariableCommand name="nonceCloudLock" type="number" expression="0" />
+      </Trigger>
+    </ContentProviderBinder>
+    <ContentProviderBinder name="CloudUnlock" uriExp="'content://hk.uwu.reareye.script/BMW_i3_Cloud_AllInOne/control?key=749e3a09a331bb0c986a32ec059424d6dd97d79799d86811&amp;action=unlock&amp;nonce='+#nonceCloudUnlock" columns="data,error" queryAtStart="false" updateInterval="0">
+      <Variable name="replyCloudUnlock" type="string" column="data" />
+      <Variable name="errorCloudUnlock" type="string" column="error" />
+      <Trigger>
+        <VariableCommand name="hint" type="string" expression="ifelse(len(@errorCloudUnlock),'脚本未连接',@replyCloudUnlock)" />
+        <VariableCommand name="nonceCloudUnlock" type="number" expression="0" />
+      </Trigger>
+    </ContentProviderBinder>
     <ContentProviderBinder name="CloudStatus" uri="content://hk.uwu.reareye.script/BMW_i3_Cloud_AllInOne/card_status" columns="data,error" queryAtStart="false" updateInterval="0">
       <Variable name="cloudStatusText" type="string" column="data" />
       <Trigger condition="len(@cloudStatusText)">
@@ -414,6 +413,12 @@
   <Var name="nonceCloudRefresh" type="number" expression="0" const="true" />
   <Var name="replyCloudRefresh" type="string" expression="''" const="true" />
   <Var name="errorCloudRefresh" type="string" expression="''" const="true" />
+  <Var name="nonceCloudLock" type="number" expression="0" const="true" />
+  <Var name="replyCloudLock" type="string" expression="''" const="true" />
+  <Var name="errorCloudLock" type="string" expression="''" const="true" />
+  <Var name="nonceCloudUnlock" type="number" expression="0" const="true" />
+  <Var name="replyCloudUnlock" type="string" expression="''" const="true" />
+  <Var name="errorCloudUnlock" type="string" expression="''" const="true" />
   <Var name="cloudStatusText" type="string" expression="''" const="true" />
   <Var name="vehicleCacheText" type="string" expression="'电量 --%  ·  续航 -- km'" const="true" />
   <Var name="vehicleUpdatedText" type="string" expression="'尚无缓存'" const="true" />

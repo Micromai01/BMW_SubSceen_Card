@@ -26,7 +26,7 @@
     "source/hidden_probe.py": "eec45575b7372e1cd4df75b1d18ce70826f083e4d501cf7bbb2577cbfd1be7cc",
     "source/main.lua": "307c89670ab755f8ad850f9e32f2d72a3c8e98decfaab5c00ba024243dbd59e7",
     "source/scheduler.py": "e165737b7842fc69c2fdb895eafb72cc6e33d97ca4edecc7ce6d8da1151ecdb8",
-    "source/worker.py": "aa5122668426e89bfc3d0aa58e9d1f768fbc096cfccd5bbc40f495d0521e08ae",
+    "source/worker.py": "cf081fa84497e2864150362781cc1b937f90675befc8295e7ec736e9b7e239ea",
     "source/appearance.lua": "3c3ccc389cf5ec91bcaeec3e0263d0715c030c4bbb3871c2474e2cab626a3b54"
   },
   "baseline_offline_tests_passed": 103,
@@ -129,6 +129,9 @@
     "hidden_host_binding": "BOUND_CONFIRMED",
     "scheduler_autostart_after_reboot": true,
     "long_term_token_renewal_verified": false,
-    "published_to_github": true
+    "published_to_github": true,
+    "auto_wake_official_app": true,
+    "lock_direct_cloud": true,
+    "unlock_fingerprint_confirm": true
   }
 }
