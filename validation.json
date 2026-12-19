@@ -26,7 +26,7 @@
     "source/hidden_probe.py": "eec45575b7372e1cd4df75b1d18ce70826f083e4d501cf7bbb2577cbfd1be7cc",
     "source/main.lua": "ef3ff782395261971a83046e42843fe81818d31d7204862ed29cfb25a560dbfd",
     "source/scheduler.py": "e165737b7842fc69c2fdb895eafb72cc6e33d97ca4edecc7ce6d8da1151ecdb8",
-    "source/worker.py": "2264291968b4e7749476c98322abeee023a54cfc68c9b612ab998b4f26e91cc2",
+    "source/worker.py": "52bb04d265532d6887e76f09504c10bdc313309c0595b2e855f6b5d972245934",
     "source/appearance.lua": "3c3ccc389cf5ec91bcaeec3e0263d0715c030c4bbb3871c2474e2cab626a3b54"
   },
   "baseline_offline_tests_passed": 103,
@@ -146,7 +146,7 @@
     "default_display_name_kept": "BMW i3",
     "refresh_wake_only_when_unbound": true,
     "wake_only_unbound_any_path": true,
-    "hourly_wake_restored": false,
+    "hourly_wake_restored": true,
     "hidden_host_dex_patched_for_6_11_1": true,
     "hidden_host_restored": true
   }
