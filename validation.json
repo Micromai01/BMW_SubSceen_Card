@@ -26,8 +26,9 @@
     "source/hidden_probe.py": "eec45575b7372e1cd4df75b1d18ce70826f083e4d501cf7bbb2577cbfd1be7cc",
     "source/main.lua": "ef3ff782395261971a83046e42843fe81818d31d7204862ed29cfb25a560dbfd",
     "source/scheduler.py": "e165737b7842fc69c2fdb895eafb72cc6e33d97ca4edecc7ce6d8da1151ecdb8",
-    "source/worker.py": "54b1e891cd9083d1fa12ba362987ebcce0904d307b9fd63e694dd22b3901df98",
-    "source/appearance.lua": "3c3ccc389cf5ec91bcaeec3e0263d0715c030c4bbb3871c2474e2cab626a3b54"
+    "source/worker.py": "4712a883f51252c3bb2903f73d5bdb2efc8e4385571994bc9daf172545fcef91",
+    "source/appearance.lua": "3c3ccc389cf5ec91bcaeec3e0263d0715c030c4bbb3871c2474e2cab626a3b54",
+    "source/rear_watch.py": "7530448e7b4b24121d2e5fa0a886c7a66449696db22f2a65983031fbacac8e04"
   },
   "baseline_offline_tests_passed": 103,
   "runtime_identical_to_v361": false,
@@ -150,6 +151,8 @@
     "hidden_host_dex_patched_for_6_11_1": true,
     "hidden_host_restored": true,
     "wake_rear_display_only": true,
-    "wake_requires_rear_display_on": true
+    "wake_requires_rear_display_on": true,
+    "rear_watch_daemon": true,
+    "rear_watch_only_display1": true
   }
 }
