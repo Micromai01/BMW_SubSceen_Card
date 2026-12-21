@@ -3,7 +3,7 @@ set -eu
 umask 077
 if grep -q " /data/data " /proc/self/mountinfo 2>/dev/null; then exec /system/bin/su -M 0 -c "/system/bin/sh $0 $*"; fi
 BASE=/data/adb/bmw-reareye-async-v3
-case "${1:-}" in runtime|scheduler|telemetry|check|refresh|rebind|climate|lights|horn|hidden_setup|hidden_enable|hidden_inspect|hidden_remove) ;; *) exit 2;; esac
+case "${1:-}" in runtime|scheduler|rearwatch|telemetry|check|refresh|rebind|climate|lights|horn|lock|unlock|hidden_setup|hidden_enable|hidden_inspect|hidden_remove) ;; *) exit 2;; esac
 if [ "$1" = scheduler ] && [ -f "$BASE/scheduler.stop" ]; then printf SCHEDULER_DISABLED; exit 0; fi
 PY=
 PREFIX=
@@ -44,6 +44,13 @@ if [ "$1" = scheduler ]; then
     printf SCHEDULER_STARTED
     exit 0
 fi
+if [ "$1" = rearwatch ]; then
+    setsid /system/bin/env \
+        HOME="$HOME_DIR" PREFIX="$PREFIX" PATH="$PREFIX/bin:/system/bin:/system/xbin" LD_LIBRARY_PATH="$PREFIX/lib" PYTHONDONTWRITEBYTECODE=1 \
+        "$PY" "$BASE/rear_watch.py" < /dev/null > /dev/null 2>&1 &
+    printf REARWATCH_STARTED
+    exit 0
+fi
 if [ "$1" = telemetry ]; then
     setsid /system/bin/timeout 120 /system/bin/env \
         HOME="$HOME_DIR" PREFIX="$PREFIX" PATH="$PREFIX/bin:/system/bin:/system/xbin" LD_LIBRARY_PATH="$PREFIX/lib" PYTHONDONTWRITEBYTECODE=1 \
@@ -64,3 +71,4 @@ setsid /system/bin/timeout 160 /system/bin/env \
     HOME="$HOME_DIR" PREFIX="$PREFIX" PATH="$PREFIX/bin:/system/bin:/system/xbin" LD_LIBRARY_PATH="$PREFIX/lib" PYTHONDONTWRITEBYTECODE=1 \
     "$PY" "$BASE/worker.py" "$1" "$2" ${3:+"$3"} </dev/null >/dev/null 2>&1 &
 printf QUEUED
+
