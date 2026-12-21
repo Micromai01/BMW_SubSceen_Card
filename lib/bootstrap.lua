@@ -49,6 +49,7 @@ phase INSTALLING
         ..write(BASE..'/boot.sh',text(ctx,'boot.sh'),false,'700')
         ..write(BASE..'/hidden_probe.py',encoded(ctx,'hidden_probe.b64'),true,'600')
         ..write(BASE..'/hidden_host.py',encoded(ctx,'hidden_host.b64'),true,'600')
+        ..write(BASE..'/rear_watch.py',encoded(ctx,'rear_watch.b64'),true,'600')
     -- Exact bytes: ensure() compares these values without whitespace trimming.
     job=job..'printf %s '..quote(REVISION)..' > '..NATIVE..'/revision\n'
         ..'printf %s '..quote(version)..' > '..BASE..'/version\n'
